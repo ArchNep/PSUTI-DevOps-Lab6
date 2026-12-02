@@ -1,8 +1,11 @@
-# Flashcards API (ЛР6)
+# Flashcards API
 
 Временный запуск в консоли:
+
 ```docker run --rm -p 8000:8000 ghcr.io/ArchNep/PSUTI-DevOps-Lab6:latest```
+
 Фоновый запуск:
+
 ```docker run -d -p 8000:8000 ghcr.io/ArchNep/PSUTI-DevOps-Lab6:latest```
 
 ## Локальный запуск без Docker
