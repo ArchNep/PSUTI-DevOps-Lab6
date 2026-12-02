@@ -2,11 +2,11 @@
 
 Временный запуск в консоли:
 
-```docker run --rm -p 8000:8000 ghcr.io/ArchNep/PSUTI-DevOps-Lab6:latest```
+```docker run --rm -p 8000:8000 ghcr.io/archnep/flashcards-api```
 
 Фоновый запуск:
 
-```docker run -d -p 8000:8000 ghcr.io/ArchNep/PSUTI-DevOps-Lab6:latest```
+```docker run -d -p 8000:8000 ghcr.io/archnep/flashcards-api```
 
 ## Локальный запуск без Docker
 
