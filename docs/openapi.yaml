@@ -1,0 +1,97 @@
+openapi: 3.1.0
+info:
+  title: Flashcards API
+  version: 1.0.0
+  description: REST API for Japanese-to-English vocabulary cards and practice.
+servers:
+  - url: http://localhost:8000
+paths:
+  /api/health:
+    get:
+      tags: [System]
+      summary: Health check
+      responses:
+        "200":
+          description: API is running
+  /api/cards:
+    get:
+      tags: [Cards]
+      summary: List cards, optionally filtered by text
+      parameters:
+        - in: query
+          name: search
+          schema: { type: string }
+      responses:
+        "200":
+          description: Card list
+    post:
+      tags: [Cards]
+      summary: Create a card
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CardInput" }
+      responses:
+        "201":
+          description: Created card
+  /api/cards/{card_id}:
+    parameters:
+      - in: path
+        name: card_id
+        required: true
+        schema: { type: integer }
+    get:
+      tags: [Cards]
+      summary: Get one card
+      responses:
+        "200": { description: Card }
+        "404": { description: Not found }
+    put:
+      tags: [Cards]
+      summary: Update a card
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/CardInput" }
+      responses:
+        "200": { description: Updated card }
+    delete:
+      tags: [Cards]
+      summary: Delete a card
+      responses:
+        "204": { description: Deleted }
+        "404": { description: Not found }
+  /api/study/next:
+    get:
+      tags: [Study]
+      summary: Get a random practice prompt (answer is not exposed)
+      responses:
+        "200": { description: Random prompt }
+        "404": { description: No cards available }
+  /api/study/check:
+    post:
+      tags: [Study]
+      summary: Check an English translation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/AnswerInput" }
+      responses:
+        "200": { description: Answer result }
+components:
+  schemas:
+    CardInput:
+      type: object
+      required: [front, back]
+      properties:
+        front: { type: string, minLength: 1, maxLength: 100, example: "こんにちは" }
+        back: { type: string, minLength: 1, maxLength: 200, example: "hello" }
+    AnswerInput:
+      type: object
+      required: [card_id, answer]
+      properties:
+        card_id: { type: integer, minimum: 1 }
+        answer: { type: string, minLength: 1, maxLength: 200 }
